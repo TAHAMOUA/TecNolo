@@ -1,0 +1,233 @@
+/* ==========================================
+   1. المتغيرات والأساسيات (Variables & Reset)
+   ========================================== */
+:root {
+    --primary-color: #2563eb; /* اللون الأزرق الأساسي */
+    --secondary-color: #1e293b; /* اللون الداكن للنصوص واللوغو */
+    --text-color: #334155; /* لون النصوص العادية */
+    --light-bg: #f8fafc; /* لون الخلفيات الخفيفة */
+    --white: #ffffff;
+    --transition: all 0.3s ease;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    line-height: 1.6;
+    color: var(--text-color);
+    background-color: var(--white);
+    /* هامش على اليسار باش نخليو بلاصة للقائمة العمودية فالحاسوب */
+    margin-left: 260px; 
+}
+
+.container {
+    max-width: 1000px; /* عرض مناسب للمحتوى */
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* ==========================================
+   2. القائمة العمودية (Sidebar Navigation)
+   ========================================== */
+.navbar {
+    width: 260px;
+    height: 100vh; /* طول الشاشة كاملة */
+    position: fixed; /* كاتبقى لاصقة واخا تهبط لتحت */
+    top: 0;
+    left: 0;
+    background: var(--white);
+    box-shadow: 2px 0 15px rgba(0,0,0,0.05);
+    z-index: 1000;
+    padding-top: 40px;
+}
+
+.navbar .container {
+    display: flex;
+    flex-direction: column; /* العناصر واحد تحت واحد */
+    align-items: flex-start;
+    padding: 0 30px;
+}
+
+.logo {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--secondary-color);
+    margin-bottom: 50px;
+}
+
+.logo span { color: var(--primary-color); }
+
+nav { width: 100%; }
+
+nav ul { 
+    display: flex; 
+    flex-direction: column; /* الروابط عمودية */
+    list-style: none;
+    gap: 20px;
+}
+
+nav ul li a {
+    text-decoration: none;
+    color: var(--secondary-color);
+    font-weight: 500;
+    transition: var(--transition);
+    display: block;
+}
+
+nav ul li a:hover, nav ul li a.active { 
+    color: var(--primary-color);
+    padding-left: 8px; /* تأثير بسيط فاش كتدوز السهم */
+}
+
+/* ==========================================
+   3. الصفحة الرئيسية (Hero & Intro)
+   ========================================== */
+.hero {
+    padding: 80px 0;
+    background: linear-gradient(135deg, #f0f7ff 0%, #ffffff 100%);
+    min-height: 70vh;
+    display: flex;
+    align-items: center;
+}
+
+.hero-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    align-items: center;
+}
+
+.hero-content h1 { font-size: 2.8rem; margin-bottom: 20px; color: var(--secondary-color); }
+.hero-content h1 span { color: var(--primary-color); }
+.hero-content p { font-size: 1.1rem; margin-bottom: 30px; color: #64748b; }
+
+.hero-image img { 
+    width: 100%; 
+    border-radius: 20px; 
+    box-shadow: 0 20px 40px rgba(0,0,0,0.1); 
+}
+
+.btn-primary {
+    display: inline-block;
+    padding: 12px 28px;
+    background: var(--primary-color);
+    color: var(--white);
+    text-decoration: none;
+    font-weight: 600;
+    border-radius: 8px;
+    transition: var(--transition);
+}
+
+.btn-primary:hover { background: #1d4ed8; }
+
+.intro { padding: 80px 0; text-align: center; }
+.section-title h2 { font-size: 2rem; margin-bottom: 10px; }
+.underline { width: 60px; height: 4px; background: var(--primary-color); margin: 0 auto 30px; }
+.intro-text { max-width: 800px; margin: 0 auto; font-size: 1.1rem; }
+
+/* ==========================================
+   4. صفحة قائمة المقالات (Cards Grid)
+   ========================================== */
+.page-header {
+    background-color: var(--light-bg);
+    padding: 60px 0;
+    text-align: center;
+}
+
+.page-header h1 { font-size: 2.5rem; color: var(--secondary-color); }
+
+.articles-section { padding: 60px 0; }
+
+.articles-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+}
+
+.card {
+    background: var(--white);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    border: 1px solid #f1f5f9;
+    transition: transform 0.3s ease;
+}
+
+.card:hover { transform: translateY(-5px); }
+.card-img img { width: 100%; height: 200px; object-fit: cover; }
+.card-body { padding: 20px; }
+.card-body h3 { margin: 10px 0; color: var(--secondary-color); }
+.card-body p { color: #64748b; margin-bottom: 20px; font-size: 0.95rem; }
+.btn-text { text-decoration: none; color: var(--primary-color); font-weight: 600; }
+
+/* ==========================================
+   5. صفحة تفاصيل المقال (Article Details)
+   ========================================== */
+.article-detail {
+    max-width: 800px;
+    margin: 40px auto;
+    padding: 0 20px;
+}
+
+.btn-back { display: inline-block; margin-bottom: 30px; color: var(--primary-color); text-decoration: none; font-weight: 600; }
+.btn-back:hover { color: var(--secondary-color); }
+
+.article-header h1 { font-size: 2.5rem; color: var(--secondary-color); margin: 10px 0 20px; }
+.article-header img { width: 100%; height: auto; max-height: 400px; object-fit: cover; border-radius: 16px; margin-bottom: 30px; }
+
+.article-content h2 { font-size: 1.8rem; margin: 40px 0 20px; color: var(--secondary-color); border-bottom: 2px solid var(--light-bg); padding-bottom: 10px;}
+.article-content h3 { font-size: 1.4rem; margin: 30px 0 15px; color: var(--secondary-color); }
+.article-content p { font-size: 1.1rem; margin-bottom: 20px; color: #475569; }
+.article-content ul { margin-left: 20px; margin-bottom: 30px; font-size: 1.1rem; color: #475569; }
+.article-content li { margin-bottom: 10px; }
+
+/* ==========================================
+   6. التذييل (Footer)
+   ========================================== */
+footer {
+    background: var(--secondary-color);
+    color: var(--white);
+    padding: 40px 0 20px;
+    margin-top: 40px;
+}
+
+.footer-content { display: flex; justify-content: space-between; margin-bottom: 20px; }
+.footer-links ul { list-style: none; margin-top: 10px; }
+.footer-links a { color: #cbd5e1; text-decoration: none; font-size: 0.9rem; }
+.footer-bottom { text-align: center; border-top: 1px solid #334155; padding-top: 20px; font-size: 0.9rem; color: #94a3b8; }
+
+/* ==========================================
+   7. الهواتف والشاشات الصغيرة (Responsive)
+   ========================================== */
+@media (max-width: 768px) {
+    body { margin-left: 0; } /* حيد الهامش فالتليفون */
+    
+    .navbar {
+        width: 100%;
+        height: auto;
+        position: relative;
+        padding: 20px 0;
+    }
+    
+    .navbar .container { 
+        flex-direction: row; /* يرجع أفقي فالتليفون */
+        justify-content: space-between;
+        align-items: center;
+    }
+    
+    .logo { margin-bottom: 0; }
+    
+    nav ul { 
+        flex-direction: row; 
+        gap: 15px;
+    }
+
+    .hero-grid { grid-template-columns: 1fr; text-align: center; }
+    .hero-content h1 { font-size: 2.2rem; }
+    .footer-content { flex-direction: column; gap: 20px; }
+}
